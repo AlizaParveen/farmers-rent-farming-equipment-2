@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgriRent — Rent Farming Equipment Easily</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">AgriRent</div>
+      <div class="tagline">Find, compare and book farm equipment at reasonable prices</div>
+    </div>
+    <div class="actions">
+      <button id="openBookings" class="ghost">My Requests</button>
+      <button id="trackBtn" class="ghost">Track</button>
+      <button id="authBtn" class="primary">Login</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-home" class="filters" data-view>
+      <div class="filter-grid">
+        <div class="filter-item">
+          <label for="search">Search</label>
+          <input id="search" type="text" placeholder="Tractor, harvester, sprayer..." />
+        </div>
+        <div class="filter-item">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">All</option>
+            <option value="Tractor">Tractor</option>
+            <option value="Harvester">Harvester</option>
+            <option value="Plough">Plough</option>
+            <option value="Seeder">Seeder</option>
+            <option value="Sprayer">Sprayer</option>
+            <option value="Baler">Baler</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="location">Location</label>
+          <input id="location" type="text" placeholder="City, district" />
+        </div>
+      </div>
+    </section>
+
+    <section class="results">
+      <div id="equipment-list" class="card-grid"></div>
+    </section>
+
+    <section id="view-login" class="auth" data-view hidden>
+      <div class="card" style="max-width:480px;margin:20px auto;">
+        <div class="card-head">
+          <div class="card-title">Login</div>
+        </div>
+        <form id="loginForm" class="form-grid">
+          <div class="form-item span-2">
+            <label for="loginPhone">Phone</label>
+            <input id="loginPhone" type="tel" placeholder="Phone number" required />
+          </div>
+          <div class="form-item span-2">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Password" required />
+          </div>
+          <div class="form-item span-2">
+            <button type="submit" class="primary">Login</button>
+          </div>
+        </form>
+        <div class="muted" style="font-size:13px">No account? <button id="showRegister" class="ghost">Register</button></div>
+      </div>
+      <div class="card" style="max-width:480px;margin:20px auto;" id="registerCard" hidden>
+        <div class="card-head">
+          <div class="card-title">Register</div>
+        </div>
+        <form id="registerForm" class="form-grid">
+          <div class="form-item span-2">
+            <label for="regName">Full name</label>
+            <input id="regName" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-item span-2">
+            <label for="regPhone">Phone</label>
+            <input id="regPhone" type="tel" placeholder="Phone number" required />
+          </div>
+          <div class="form-item span-2">
+            <label for="regPassword">Password</label>
+            <input id="regPassword" type="password" placeholder="Create password" required />
+          </div>
+          <div class="form-item span-2">
+            <button type="submit" class="primary">Create Account</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-track" class="track" data-view hidden>
+      <div class="card" style="max-width:640px;margin:20px auto;">
+        <div class="card-head">
+          <div class="card-title">Track Request</div>
+        </div>
+        <div class="form-grid">
+          <div class="form-item">
+            <label for="trackId">Request ID</label>
+            <input id="trackId" type="text" placeholder="e.g. 1732458123456" />
+          </div>
+          <div class="form-item">
+            <label for="trackPhone">Phone</label>
+            <input id="trackPhone" type="tel" placeholder="Phone used to book" />
+          </div>
+          <div class="form-item span-2">
+            <button id="trackSearch" class="primary">Search</button>
+          </div>
+        </div>
+        <div id="trackResult" class="drawer-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div id="modalTitle" class="modal-title"></div>
+        <button id="closeModal" class="icon">×</button>
+      </div>
+      <form id="bookingForm" class="modal-body">
+        <input type="hidden" id="equipmentId" />
+        <div class="form-grid">
+          <div class="form-item">
+            <label for="startDate">Start date</label>
+            <input id="startDate" type="date" required />
+          </div>
+          <div class="form-item">
+            <label for="endDate">End date</label>
+            <input id="endDate" type="date" required />
+          </div>
+          <div class="form-item">
+            <label for="renterName">Your name</label>
+            <input id="renterName" type="text" placeholder="Full name" required />
+          </div>
+          <div class="form-item">
+            <label for="renterPhone">Phone</label>
+            <input id="renterPhone" type="tel" placeholder="Phone number" required />
+          </div>
+          <div class="form-item span-2">
+            <label for="notes">Notes</label>
+            <textarea id="notes" rows="3" placeholder="Requirements, pickup, operator, etc."></textarea>
+          </div>
+        </div>
+        <div class="price-row">
+          <div>
+            <div class="muted">Rate</div>
+            <div id="rateValue"></div>
+          </div>
+          <div>
+            <div class="muted">Days</div>
+            <div id="daysValue"></div>
+          </div>
+          <div>
+            <div class="muted">Total</div>
+            <div id="totalValue" class="total"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="primary">Send Booking Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div>© <span id="year"></span> AgriRent</div>
+    <div class="muted">Off-season equipment rentals for farmers</div>
+  </footer>
+
+  <div id="bookingsPanel" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>My Requests</div>
+      <button id="closeBookings" class="icon">×</button>
+    </div>
+    <div id="bookingsList" class="drawer-body"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

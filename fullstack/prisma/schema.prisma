@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String  @id @default(uuid())
+  name      String
+  phone     String  @unique
+  password  String
+  role      String  @default("renter")
+  bookings  Booking[]
+}
+
+model Equipment {
+  id          String  @id @default(cuid())
+  name        String
+  category    String
+  location    String
+  pricePerDay Int
+  unit        String
+  available   Boolean @default(true)
+  ownerId     String?
+}
+
+model Booking {
+  id            String   @id @default(cuid())
+  equipmentId   String
+  equipmentName String
+  start         String
+  end           String
+  name          String
+  phone         String
+  notes         String
+  days          Int
+  rate          Int
+  unit          String
+  total         Int
+  status        String   @default("Requested")
+  userPhone     String
+  user          User     @relation(fields: [userPhone], references: [phone])
+}
